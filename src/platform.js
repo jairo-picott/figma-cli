@@ -9,6 +9,9 @@ import { join } from 'path';
 
 const PLATFORM = process.platform;
 
+// Newest first, numerically: a plain sort ranks app-126.9.16 above app-126.10.13
+const byVersionDesc = (a, b) => b.localeCompare(a, undefined, { numeric: true });
+
 // --- Null device ---
 export const nullDevice = PLATFORM === 'win32' ? 'NUL' : '/dev/null';
 
@@ -61,10 +64,7 @@ export const getPortPid = PLATFORM === 'win32' ? getPortPidWindows : getPortPidU
 
 // --- Sleep after daemon stop ---
 export function sleepAfterStop() {
-  // Newest first, numerically: a plain sort ranks app-126.9.16 above app-126.10.13
-const byVersionDesc = (a, b) => b.localeCompare(a, undefined, { numeric: true });
-
-if (PLATFORM === 'win32') {
+  if (PLATFORM === 'win32') {
     try { execSync('ping -n 2 127.0.0.1 >nul', { stdio: 'pipe' }); } catch {}
   } else {
     try { execSync('sleep 0.5', { stdio: 'pipe' }); } catch {}
